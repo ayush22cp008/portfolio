@@ -119,7 +119,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (
     typeof email.senderEmail !== "string" ||
     typeof email.subject !== "string" ||
-    email.subject.trim().length === 0
+    email.subject.trim().length === 0 ||
+    email.subject.length > MAX_SUBJECT_LENGTH
   ) {
     return jsonError("senderEmail and subject are required.", 422);
   }
