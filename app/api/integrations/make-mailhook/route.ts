@@ -52,7 +52,7 @@ function jsonError(message: string, status: number) {
 
 function hasValidSecret(request: NextRequest, expected: string): boolean {
   const authorization = request.headers.get("authorization") ?? "";
-  const match = /^Bearer\\s+(.+)$/i.exec(authorization);
+  const match = /^Bearer\s+(.+)$/i.exec(authorization);
   if (!match) return false;
 
   const supplied = Buffer.from(match[1], "utf8");
