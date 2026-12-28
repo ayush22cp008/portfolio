@@ -20,6 +20,7 @@ import { sql } from "./db.ts";
 const __isMock = process.env.RAG_DB_MOCK === '1' || process.env.JDFIT_DB_MOCK === '1';
 import { RAG_CONFIG } from "./config.ts";
 import type { RateLimitResult } from "./types";
+import { checkAdminLoginBuckets } from "../jdfit/login-throttle.ts";
 
 export interface RateLimitCheckResult {
   allowed: boolean;
@@ -109,3 +110,8 @@ export async function checkRateLimits(clientIp: string): Promise<RateLimitCheckR
   };
 }
 
+
+/** Dedicated admin login buckets; never consume the public RAG/JD-fit budget. */
+export async function checkAdminLoginRateLimits(clientIp: string): Promise<RateLimitCheckResult> {
+  return checkAdminLoginBuckets(clientIp, hashClientIdentifier, checkRateLimit);
+}

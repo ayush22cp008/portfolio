@@ -19,6 +19,7 @@ import type { ChatCompletionToolMessageParam } from "groq-sdk/resources/chat/com
 import type { MatchedChunk } from "./types";
 import type { Project } from "../../corpus/profile/data";
 import { projects } from "../../corpus/profile/data";
+import { classifyCatalogIntent } from "./query-intent";
 
 // ---------------------------------------------------------------------------
 // Client singleton
@@ -115,57 +116,25 @@ export async function generateAnswer(
   abortSignal?: AbortSignal,
   onToolEvent?: (toolName: string, status: "success" | "error", durationMs: number, errorCode?: string) => void
 ): Promise<AsyncIterable<string>> {
-  // Enhanced deterministic handling for project-list and stack queries
-  const aiMlPattern = /\b(ai\/ml|machine learning|ai and ml|ai|ml)\s+projects?\b/i;
-  const fullStackPattern = /\bfull[-\s]?stack\s+projects?\b/i;
-  const genericProjectPattern = /\bprojects?\b/i;
-  // Detect natural-language requests for specific project details that should bypass the generic shortcut
-  const explicitProjectDetailRequest = /\b(details? of|retrieve the details of|project details?)\b/i;
-  const stackPattern = /\b(stack|technology|technologies|tech)\b/i;
-const explicitToolRequest = /\b(get_project_details|fetch_github_stats)\b/i;
+  const explicitToolRequest = /\b(get_project_details|fetch_github_stats)\b/i;
+  const intent = classifyCatalogIntent(question);
+  const formatProject = (p: Project) => `- ${p.name}: ${p.tagline}\n  Stack: ${p.stack.join(", ")}\n  Repo: ${p.repoUrl}`;
 
-  // Load authoritative project catalog
-   
-  
-
-  const formatProject = (p: Project) => {
-    const stackStr = p.stack?.join(", ");
-    return `- ${p.name}: ${p.tagline}\n  Stack: ${stackStr}\n  Repo: ${p.repoUrl}`;
-  };
-
-  // Specific project stack query
-  if (stackPattern.test(question)) {
-    const proj = projects.find((p: Project) => new RegExp(p.name, "i").test(question));
-    if (proj) {
-      const answer = `The technology stack for ${proj.name} includes: ${proj.stack.join(", ")}`;
+  if (intent.kind === 'stack') {
+    const project = projects.find((p) => p.slug === intent.slug);
+    if (project) {
+      const answer = `The technology stack for ${project.name} includes: ${project.stack.join(", ")}`;
       async function* gen() { yield answer; }
       return gen();
     }
   }
-
-  if (aiMlPattern.test(question)) {
-    const aiMlProjects = projects.filter((p: Project) => p.category === "GenAI" || p.category === "Computer Vision");
-    const lines = aiMlProjects.map(formatProject).join("\n\n");
-    const answer = `AI/ML Projects:\n\n${lines}`;
-    async function* gen() { yield answer; }
-    return gen();
-  }
-
-  if (fullStackPattern.test(question)) {
-    const fullStackProjects = projects.filter((p: Project) => p.category === "Full-Stack");
-    const lines = fullStackProjects.map(formatProject).join("\n\n");
-    const answer = `Full-Stack Projects:\n\n${lines}`;
-    async function* gen() { yield answer; }
-    return gen();
-  }
-
-  if (!explicitToolRequest.test(question) && !explicitProjectDetailRequest.test(question) && genericProjectPattern.test(question)) {
-    const aiMlProjects = projects.filter((p: Project) => p.category === "GenAI" || p.category === "Computer Vision");
-    const fullStackProjects = projects.filter((p: Project) => p.category === "Full-Stack");
-    const aiMlLines = aiMlProjects.map(formatProject).join("\n\n");
-    const fullStackLines = fullStackProjects.map(formatProject).join("\n\n");
-    const answer = `AI/ML Projects:\n\n${aiMlLines}\n\nFull-Stack Projects:\n\n${fullStackLines}`;
-    async function* gen() { yield answer; }
+  if (intent.kind === 'list') {
+    const ai = projects.filter((p) => p.category === 'GenAI' || p.category === 'Computer Vision');
+    const fullStack = projects.filter((p) => p.category === 'Full-Stack');
+    const sections: string[] = [];
+    if (intent.category !== 'full-stack') sections.push(`AI/ML Projects:\n\n${ai.map(formatProject).join("\n\n")}`);
+    if (intent.category !== 'ai') sections.push(`Full-Stack Projects:\n\n${fullStack.map(formatProject).join("\n\n")}`);
+    async function* gen() { yield sections.join("\n\n"); }
     return gen();
   }
 

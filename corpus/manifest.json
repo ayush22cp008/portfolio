@@ -128,8 +128,8 @@
     "original_source_path": "4CP33_PROJECT_22CP008_REPORT.pdf",
     "source_type": "technical-report-derived",
     "git_commit": "unknown",
-    "content_hash": "9d9f6bf87198b2df90ef1635551ff30e1fd8f485e459e9f4d47e23fe54b2cbff",
-    "size_bytes": 48690
+    "content_hash": "b2e9ccc303a8f8598dd6700fb95197011ae88d08f58d4610ae027757754814c2",
+    "size_bytes": 47639
   },
   {
     "id": "zeni_readme",
@@ -139,8 +139,8 @@
     "original_source_path": "README.md",
     "source_type": "canonical-readme",
     "git_commit": "unknown",
-    "content_hash": "2969c9f0b39d64d137c1cf11e74f7c3f121d9adb7ea9463af37c1148f455ffe2",
-    "size_bytes": 13415
+    "content_hash": "825d6c290d5b0b94f9cd40f60ab6492bcc70593a667037a25bf793801785ea9a",
+    "size_bytes": 13916
   },
   {
     "id": "ncert_readme",
@@ -150,8 +150,8 @@
     "original_source_path": "README.md",
     "source_type": "canonical-readme",
     "git_commit": "unknown",
-    "content_hash": "7b2c9e481b82279105ce289d4816a25825762f5a0543bc7e4cad1e3d2be59352",
-    "size_bytes": 10344
+    "content_hash": "c096241fe84c1254eaa67cb0a741def1d5df45627d724fbada5b5a7ea43d9eef",
+    "size_bytes": 10706
   },
   {
     "id": "profile_data",
@@ -161,8 +161,8 @@
     "original_source_path": "lib/data.ts",
     "source_type": "canonical-typescript",
     "git_commit": "unknown",
-    "content_hash": "c4a6f82e2563eba5f602e4bac4361d02d05e40c2f58646ef5b47a294b0adb55d",
-    "size_bytes": 4062
+    "content_hash": "3fba503b2262fbe5a305a75860e89c2d80cae8179baba6e608d4327ce5e616ef",
+    "size_bytes": 5417
   },
   {
     "id": "ayush_engineering_ai_agent_architecture",

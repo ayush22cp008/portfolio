@@ -15,7 +15,7 @@ export function Experience() {
           </div>
           <p className="max-w-md text-sm text-[#555555]">
             My background combines a full-semester AI/ML internship with
-            independently developed web and software projects. The project work
+            independently developed AI-powered and full-stack applications. The project work
             below is presented separately from professional employment.
           </p>
         </div>
@@ -47,7 +47,7 @@ export function Experience() {
 
           <div className="border-b border-[#111111]/15 pb-6">
             <span className="text-sm font-medium uppercase text-[#0047FF]">Independent Project Work</span>
-            <h3 className="mt-1 text-xl font-bold text-[#111111]">Full-Stack Web Applications</h3>
+            <h3 className="mt-1 text-xl font-bold text-[#111111]">AI-Enabled Full-Stack Applications</h3>
             <p className="mt-4 text-base text-[#333333]">
               Built TableFlow and DeliveryProof with Next.js, TypeScript/React,
               Supabase and PostgreSQL. Implemented role-aware workflows,
@@ -61,16 +61,13 @@ export function Experience() {
           </div>
 
           <div className="pb-6">
-            <span className="text-sm font-medium uppercase text-[#0047FF]">Additional Project Work</span>
-            <h3 className="mt-1 text-xl font-bold text-[#111111]">Applied AI & Full-Stack Experiments</h3>
+            <span className="text-sm font-medium uppercase text-[#0047FF]">Independent AI Project Work</span>
+            <h3 className="mt-1 text-xl font-bold text-[#111111]">Applied AI &amp; GenAI Applications</h3>
             <p className="mt-4 text-base text-[#333333]">
-              Developed AI-enabled applications and prototypes involving RAG,
-              embeddings, LLM APIs, recommendation workflows and data processing.
-              This work complements my primary interest in software and web
-              application development.
+              Built NCERT AI Tutor and ZENI, demonstrating retrieval pipelines, embeddings, LLM integration, streaming chat, structured outputs and local/cloud model modes. These are independent projects, not employment roles.
             </p>
             <Link href="/experience/applied-ai-full-stack" className="mt-3 inline-block text-sm font-semibold text-[#0047FF] hover:underline">
-              Explore additional projects →
+              Explore AI project work →
             </Link>
           </div>
         </div>

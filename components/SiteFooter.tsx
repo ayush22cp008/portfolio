@@ -25,9 +25,7 @@ export function SiteFooter() {
               WORTH TALKING ABOUT?
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-[#555555]">
-              Open to full-stack development and web engineering roles, with
-              additional experience in GenAI and RAG applications. Based in
-              Gujarat, India.
+              Open to junior Applied AI, GenAI application development, AI integration and full-stack software roles. Based in Gujarat, open to relocation across India and remote opportunities.
             </p>
           </div>
 
@@ -81,7 +79,7 @@ export function SiteFooter() {
 
                 <a
                   href={profile.resumePath}
-                  download="Ayush_Halpati_Entry_Level_Software_Developer_Resume.pdf"
+                  download={profile.resumeFilename}
                   className="group flex items-center justify-between border border-[#111111] bg-[#111111] p-4 text-xs font-bold uppercase tracking-wider text-white transition-all hover:border-[#0047FF] hover:bg-[#0047FF]"
                 >
                   <span className="flex items-center gap-2">

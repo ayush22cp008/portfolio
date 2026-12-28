@@ -1,4 +1,4 @@
-import { skillGroups } from "@/lib/data";
+import { skillGroups, foundationalKnowledge } from "@/lib/data";
 
 export function Skills() {
   return (
@@ -14,15 +14,14 @@ export function Skills() {
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#555555]">
-            Core technologies and frameworks applied across production SaaS,
-            retrieval pipelines, and computer vision models.
+            Technologies used in my projects, with AI concepts I am learning listed separately.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 divide-y border border-[#111111] bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="mt-12 grid grid-cols-1 gap-px border border-[#111111] bg-[#111111] sm:grid-cols-2 lg:grid-cols-4">
           {skillGroups.map((group, idx) => (
-            <div key={group.label} className="p-8">
-              <div className="flex items-center justify-between border-b border-[#111111]/15 pb-4">
+            <div key={group.label} className="bg-white p-6">
+              <div className="flex items-center justify-between gap-3 border-b border-[#111111]/15 pb-4">
                 <span className="font-display text-xs font-black tracking-widest text-[#0047FF]">
                   0{idx + 1}
                 </span>
@@ -43,6 +42,11 @@ export function Skills() {
               </ul>
             </div>
           ))}
+        </div>
+        <div className="mt-8 border border-[#111111] bg-white p-8">
+          <h3 className="font-display text-sm font-bold uppercase tracking-wider text-[#111111]">Foundational Knowledge</h3>
+          <p className="mt-2 text-sm text-[#555555]">Studied concepts; not a claim of production implementation.</p>
+          <ul className="mt-4 flex flex-wrap gap-2">{foundationalKnowledge.map((item) => <li key={item} className="border border-[#111111]/20 bg-[#F9F8F6] px-3 py-2 text-sm">{item}</li>)}</ul>
         </div>
       </div>
     </section>

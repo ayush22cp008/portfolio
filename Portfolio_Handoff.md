@@ -235,3 +235,39 @@ The user tested `https://portfolio-nu-five-5a7rlm4q24.vercel.app/fit` after Node
 ---
 
 *Central handoff updated with reported Node 4 release state and evidence-based record of the two deployed JD-Fit errors, alongside Option 4 Bold Swiss Editorial redesign implementation on feat/bold-swiss-editorial.*
+
+## 11. Applied AI portfolio refresh — 28 December 2026
+
+**Status:** Feature-branch refresh based on the approved Applied AI resume. Review and isolated Preview acceptance pending; no merge, production deployment, or database ingestion authorized by this task.
+
+- Preserve the Swiss Editorial layout, Ask Ayush streaming and trace viewer, JD-fit, admin and existing case studies. Reposition the hero, project order, skills, About, contact and metadata around practical Applied AI, GenAI integration and full-stack development.
+- Featured: NCERT AI Tutor, ZENI, TableFlow, DeliveryProof; MechVision remains an internship/project archive entry. NCERT and ZENI now have case-study routes with source/live links. The exact approved PDF replaces `public/resume.pdf` and both download controls use the same filename.
+- Update website and corpus catalogs together. Agentic AI, LangGraph, multi-agent and human-in-the-loop concepts remain foundational rather than project evidence. Curated NCERT and ZENI documentation now distinguishes retrieval safeguards from guarantees and the hosted Groq proxy from the previous direct-client design. The source manifest hashes/sizes are updated. The resume itself remains excluded from ingestion.
+- **RAG ingestion pending:** update only `profile_data`, `zeni_readme` and `ncert_readme` on a verified isolated Preview database, using the existing `scripts/ingest-rag.ts` target argument, following the established procedure. No database was accessed or changed during this refresh.
+
+### JD-fit read-only diagnosis (not a fix)
+
+The documented deployed Analyze `json_validate_failed` and Save Choices failures remain unresolved. In `lib/jdfit/analyze.ts`, Groq requests JSON object mode but the prompt also instructs an empty array for invalid input, and output is capped at 1024 tokens. Valid parsed JSON is not structurally checked before `parsed.requirements.flatMap`, while parse failure falls back to an empty requirements array. These are plausible failure mechanisms, not confirmed causes of the deployed error. Both endpoints call this analyzer; `POST /api/jdfit` analyzes before any consent-based persistence, rejects empty requirements for anonymous consent, and database persistence can fail independently. Runtime logs, actual sanitized response and isolated Preview schema verification are necessary to distinguish them. No JD-fit implementation or consent logic was modified. Follow the existing Node 4 diagnosis workflow; no production requests or writes for debugging.
+
+### Local verification
+
+- Fresh dependency install from the pinned lockfile; refreshed portfolio consistency and offline Node 3 parser checks passed.
+- `next typegen` and `tsc --noEmit` passed. Lint completed with no errors and one pre-existing unused variable warning in the JD-fit admin page; a pre-existing JSX escaping error in the relevant AI experience page was corrected.
+- `npm run build` initially stopped at the expected missing `DATABASE_URL` configuration. It passed with the repository's DB mock flags, a mock analysis value and a non-secret placeholder Groq key. All 18 static-generation items completed, including the new project routes. This is an offline build, not evidence of real provider/database integration.
+- `npm test -- --runInBand` found no Jest tests in the pinned repository; do not treat the historical test count as current verification.
+- External live applications, actual Ask Ayush retrieval quality and deployed JD-fit workflows still require isolated Preview acceptance.
+- Local mock-server GET smoke test returned HTTP 200 for the homepage, all four featured case studies, `/fit`, `/jdfit/admin/login`, all three experience pages and `/resume.pdf`. The served PDF matched the uploaded SHA-256, and the homepage featured links appeared in the intended order. No live API POST requests were performed.
+
+## 12. Approved independent-review follow-up — 28 December 2026
+
+Scope approved by Ayush: correct Ask Ayush routing, corpus and manifest, strengthen both AI case studies, verify and secure admin login, verify dependency security and portfolio functionality/ingestion, and inspect the two completed projects read-only. No merge or production deployment authorized.
+
+- Ask Ayush: exact catalog-list and single-project stack intents now use dedicated shortcuts. Detail, debugging, comparison and multi-part questions go through the normal retrieval/LLM response path. Explicit tool dispatch remains unchanged. Added an offline routing regression script.
+- Corrected NCERT model name to `openai/gpt-oss-20b`, clarified the path-normalization fix, the relevance-threshold limitation, and ZENI's local-versus-cloud boundary and proxy limitations. Verified every manifest hash/size against the actual local corpus, including correcting the pre-existing MechVision report mismatch.
+- Expanded the two AI case studies with source-supported debugging and engineering trade-offs; no invented screenshots, measurements or autonomous-agent claims.
+- JD-fit admin login: dedicated atomic DB-backed IP/global buckets (5 and 30 requests per 15 minutes), HMAC keys, fail-closed handling and Retry-After; constant-time credential comparisons and explicit HS256 verification. Existing signed cookie behavior retained. Local mock tests validate the credentials, token, limiter logic and error handling; real deployed DB RPC and login remain unverified. The two unrelated Analyze/Save failures remain unresolved.
+- Dependency security: upgraded Next.js and its ESLint config to 16.5.2, applied compatible audit fixes, removed unused vulnerable uuid package. Final npm audit reported 0 known vulnerabilities; this is not a comprehensive security guarantee.
+- Read-only TableFlow review: migration source grants public SELECT on invite_codes and public SELECT/UPDATE on reservation_requests; no later policy removal found in reviewed migrations. Current deployed Supabase policies/grants were not accessible, so live exposure is unverified. Recommend owner verify metadata and restrict any active unintended policies in a separate approved task.
+- Read-only ZENI review: public Groq proxy forwards request body without application authentication, schema/token limits or rate limiting. Vercel project has no custom firewall rules; no live inference was called, no quota exhaustion attempted. Recommend separately approve bounded proxy or disable hosted demo if protection cannot be confirmed. Both completed project repositories remain unchanged.
+- Offline checks: query routing, admin credential/token and bucket tests, portfolio/corpus consistency, existing offline parser, and mock-configured Next build passed (18 static generation items). Lint has zero errors and one pre-existing unused-variable warning. No real DB/provider integration is implied.
+- RAG ingestion remains gated on checking that Preview uses a separate database and that the required migrations have been applied. Vercel has distinct Preview/Production DATABASE_URL configuration entries, which alone does not establish DB isolation. No database data, production requests, ingestion, migrations or production deployment were performed. Re-ingest profile_data, ncert_readme and zeni_readme on confirmed isolated Preview; the mech_report manifest correction reflects its existing file bytes, verify its stored source checksum before deciding whether re-ingestion is necessary. Verify four example prompts and recruiter-facing mobile/desktop Preview interactions before merge.

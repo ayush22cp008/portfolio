@@ -14,13 +14,11 @@ export function FeaturedProjects() {
               SECTION // 01 — WORK
             </span>
             <h2 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[#111111] sm:text-5xl">
-              FULL-STACK PROJECTS
+              APPLIED AI &amp; FULL-STACK PROJECTS
             </h2>
           </div>
           <p className="max-w-md text-sm text-[#555555]">
-            Selected applications demonstrating frontend development, backend
-            integration, database design, application workflows and practical
-            AI features.
+            Selected applications demonstrating retrieval pipelines, LLM integration, full-stack engineering and AI-enabled business workflows.
           </p>
         </div>
 

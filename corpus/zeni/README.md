@@ -1,5 +1,7 @@
 # ZENI — Private AI Thinking Partner
 
+**Portfolio curation update (December 2026):** The hosted demo uses a Vercel serverless proxy (`api/groq.js`) with the server-only `GROQ_API_KEY` environment variable. Local Ollama remains a separate mode. ZENI generates prompts for coding agents; it does not execute agents autonomously. The original README described an earlier direct-client integration; the deployment guidance below reflects the later proxy. The proxy keeps the key server-side, but the current handler has no application-level authentication, request validation or rate limiting.
+
 A real-time, offline-first computer engineering partner for brainstorming, structuring thoughts, and compiling master prompts for AI coding agents.
 
 [![Mode](https://img.shields.io/badge/Mode-Offline--First%20%2F%20Private-blue)](#)
@@ -22,16 +24,16 @@ A real-time, offline-first computer engineering partner for brainstorming, struc
 
 ## Problem Statement
 
-Multi-tool AI workflows (Claude for architecture, ChatGPT/Grok for iteration, Antigravity for execution) are powerful but chaotic — raw brainstorming gets lost between tools, and translating a scattered chat into a clean, agent-ready prompt is manual, repetitive work every single time. ZENI solves this by capturing unstructured developer thoughts in one place, structuring them in real time, and compiling them into a single execution-ready prompt — while staying fully private and offline-first by default (local Ollama), so sensitive project context never has to leave the machine.
+Multi-tool AI workflows (Claude for architecture, ChatGPT/Grok for iteration, Antigravity for execution) are powerful but chaotic — raw brainstorming gets lost between tools, and translating a scattered chat into a clean, agent-ready prompt is manual, repetitive work every single time. ZENI solves this by capturing unstructured developer thoughts in one place, structuring them in real time, and compiling them into a single execution-ready prompt — with a local Ollama mode that can run inference on the machine, and a separate hosted Groq mode that sends prompts to the cloud provider.
 
 ## Overview
 
 **ZENI** is a high-performance, personalized AI thinking partner designed specifically to bridge the gap between chaotic developer brainstorming ("brain-dumping") and structured, agent-ready code generation. By capturing raw, unstructured inputs (thoughts, bugs, design ideas, or code blocks), ZENI processes them in real time, parses goals and next steps, and helps the developer forge them into perfect, executable prompts for coding subagents (like Antigravity, Cursor, or Claude).
 
-ZENI operates on a dual-mode architecture. By default, it is **fully private and offline-first**, routing all requests through local Ollama configurations. For web demonstration and portfolio showcase purposes, it toggle-shifts to **Demo Mode**, utilizing the high-speed Groq Cloud API.
+ZENI operates on a dual-mode architecture. By default, it is **local-first**, routing model requests through local Ollama in private mode. For web demonstration and portfolio showcase purposes, it toggle-shifts to **Demo Mode**, utilizing the high-speed Groq Cloud API.
 
 > **Primary System:** Local React application (Vite-powered).  
-> All session logs, project configurations, and power parameters are persisted locally via browser storage to guarantee absolute data privacy.
+> Session logs, project configurations, and power parameters are stored in the browser; cloud inference requests still go to Groq.
 
 ---
 
@@ -55,7 +57,7 @@ ZENI operates on a dual-mode architecture. By default, it is **fully private and
 | **Core UI Framework**      | React 19 (JavaScript), Vite 8                                               |
 | **Styling & Animation**    | TailwindCSS v4, Vanilla CSS (glow cycles, aura transforms, scanline layers) |
 | **Local LLM Orchestrator** | Ollama (Model: `llama3.2`)                                                  |
-| **Cloud LLM Orchestrator** | Groq Cloud API (Model: `llama-3.1-8b-instant`)                              |
+| **Cloud LLM Orchestrator** | Groq Cloud API (Model: `openai/gpt-oss-20b` in the current proxy)                              |
 | **Environment Control**    | dotenv (`.env` file gating)                                                 |
 | **State & Persistence**    | React hooks (`useState`, `useEffect`, `useRef`), Browser LocalStorage       |
 | **Build Tooling & Server** | Vite HMR, http-proxy configuration                                          |
@@ -66,7 +68,7 @@ ZENI operates on a dual-mode architecture. By default, it is **fully private and
 ## How It Works
 
 1. **Context Initialization:** The user provides active project context parameters (name, stack, goal) in the **ZENI Core** configuration panel.
-2. **Dual-Mode API Gating:** The application checks the environment settings (`VITE_MODE`). It chooses either the local Ollama endpoint (`/ollama/api/chat`) via a Vite proxy or the Groq cloud completions endpoint (`https://api.groq.com/openai/v1/chat/completions`) using custom headers.
+2. **Dual-Mode API Gating:** The application checks the environment settings (`VITE_MODE`). It chooses either the local Ollama endpoint (`/ollama/api/chat`) via a Vite proxy or the hosted Vercel serverless proxy at `/api/groq`.
 3. **Internal Translation (Optional):** If Gujarati mode is toggled, ZENI uses the LLM to translate inputs to English before sending them to the chat model.
 4. **Structured Parsing:** ZENI extracts JSON formats from `<structured>` tags in responses, separating dialogue from actionable tasks and rendering them in the structured summary container.
 5. **Gamification Progression:** The system calculates the power rating based on active metrics:
@@ -102,10 +104,10 @@ ZENI features 10 distinct power forms that shift the visual styling of the user 
 
 | Challenge                                   | Technical Solution                                                                                                                                                                                                                                                                                    |
 | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend-Only Architecture (No Backend)** | Decoupled server dependencies. Communicated directly with Ollama using Vite's server proxy config (`vite.config.js`) to bypass CORS blocks in development, and wrote direct API integrations to Groq for Vercel/production deployment.                                                                |
+| **Frontend-Only Architecture (No Backend)** | Decoupled server dependencies. Communicated directly with Ollama using Vite's server proxy config (`vite.config.js`) to bypass CORS blocks in development, and added a server-side Groq proxy for Vercel deployment.                                                                |
 | **Generic AI Personality Overfit**          | Standard chat models default to generic, wordy advice and corporate bullet points, which stall rapid developer brainstorming. Through multiple prompt iterations, ZENI was constrained by a custom-compiled system prompt to be direct, sharp, refuse conversational fluff, push back on vague ideas, and end every turn with exactly one thought-provoking question. |
 | **Hardcoded Style Values**                  | Removed hardcoded hex values (like purple `#7c3aed`) from layouts. Replaced them with dynamic styling bindings (`C.accent`, `C.glow`, `C.border`, `C.panel`) mapped dynamically to the current gamified form.                                                                                         |
-| **Groq Model Decommissioning**              | The decommissioned model `llama3-8b-8192` returned `400 Bad Request` errors. Migrated the API integration configuration to utilize `llama-3.1-8b-instant`.                                                                                                                                            |
+| **Groq Model Decommissioning**              | The decommissioned model `llama3-8b-8192` returned `400 Bad Request` errors. Historically migrated to `llama-3.1-8b-instant`; the current hosted proxy pins `openai/gpt-oss-20b`.                                                                                                                                            |
 | **Scrollbar Layout Aesthetics**             | Replaced default browser scrollbars with custom CSS overrides. Hid track lines and set minimalist scrollbars with translucent thumbs for a clean workspace interface.                                                                                                                                 |
 
 ---
@@ -163,8 +165,8 @@ Create a `.env` file in the root directory (or copy `.env.example`):
 # Set mode to 'private' (local Ollama) or 'demo' (Groq Cloud)
 VITE_MODE=private
 
-# If VITE_MODE=demo, add your Groq API key (get one from https://console.groq.com)
-VITE_GROQ_API_KEY=your_groq_api_key_here
+# Hosted demo only: set GROQ_API_KEY as a server-side Vercel environment variable.
+# Never expose the API key via a VITE_ variable.
 ```
 
 ### Running the Application

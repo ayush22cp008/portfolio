@@ -53,10 +53,10 @@ const CHAR_WARN = 800;
 const CHAR_DANGER = 900;
 
 const EXAMPLE_PROMPTS = [
-  "What stack did Ayush use in TableFlow?",
-  "How does DeliveryProof handle evidence collection?",
-  "What AI/ML projects has Ayush built?",
-  "How does Ayush approach building with AI agents?",
+  "How does NCERT AI Tutor retrieve relevant textbook content?",
+  "How does ZENI integrate local and cloud LLMs?",
+  "How does TableFlow use Gemini and PostgreSQL?",
+  "Which AI skills has Ayush implemented and which are foundational?",
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -372,7 +372,7 @@ export function AskAyush() {
           </div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0047FF]">
             <Sparkles size={14} />
-            <span>GROUNDED ARCHIVAL ASSISTANT</span>
+            <span>GROUNDED PORTFOLIO AI ASSISTANT</span>
           </div>
         </div>
 
@@ -386,7 +386,7 @@ export function AskAyush() {
               <p className="mt-3 text-sm leading-relaxed text-[#444444]">
                 Ask Ayush is a grounded retrieval-augmented AI assistant designed to
                 answer questions strictly about Ayush&apos;s verified projects,
-                architecture decisions, and agentic workflows.
+                architecture decisions, and documented engineering work.
               </p>
 
               <div className="mt-5 border-t border-[#111111]/15 pt-4">
@@ -394,7 +394,7 @@ export function AskAyush() {
                   COVERED PROJECTS:
                 </span>
                 <p className="mt-2 text-xs font-medium text-[#555555]">
-                  TableFlow · DeliveryProof · ZENI · NCERT AI Tutor · Mechanical Part Detection
+                  NCERT AI Tutor · ZENI · TableFlow · DeliveryProof · Mechanical Part Detection
                 </p>
               </div>
 
@@ -403,8 +403,7 @@ export function AskAyush() {
                   APPROVED TOPICS:
                 </span>
                 <p className="mt-2 text-xs leading-relaxed text-[#555555]">
-                  Database schema design, atomic RPC patterns, RLS policies,
-                  production bug investigations, and AI-agent pair-programming methodology.
+                  RAG pipelines, LLM integration, structured outputs, database design, controlled tools, and documented debugging decisions.
                 </p>
               </div>
             </div>

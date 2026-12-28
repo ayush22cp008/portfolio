@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Project } from "@/lib/data";
@@ -14,9 +12,8 @@ export function FeaturedProjectCard({
   const formattedIndex = String(index).padStart(2, "0");
 
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="group flex flex-col justify-between border border-[#111111] bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:border-[#0047FF] hover:shadow-[8px_8px_0px_0px_#0047FF] sm:p-9"
+    <article
+      className="group relative flex flex-col justify-between border border-[#111111] bg-white p-7 transition-all duration-200 focus-within:border-[#0047FF] hover:-translate-y-1 hover:border-[#0047FF] hover:shadow-[8px_8px_0px_0px_#0047FF] sm:p-9"
     >
       <div>
         <div className="flex items-center justify-between border-b border-[#111111]/15 pb-4">
@@ -30,7 +27,7 @@ export function FeaturedProjectCard({
 
         <div className="mt-5 flex items-start justify-between gap-4">
           <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-[#111111] group-hover:text-[#0047FF] transition-colors sm:text-3xl">
-            {project.name}
+            <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-[#0047FF]">{project.name}</Link>
           </h3>
           <ArrowUpRight
             size={22}
@@ -57,18 +54,15 @@ export function FeaturedProjectCard({
       <div className="mt-8 flex items-center justify-between border-t border-[#111111]/15 pt-4 text-xs">
         <span className="font-semibold text-[#555555]">{project.status}</span>
         {project.liveUrl && (
-          <span
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(project.liveUrl, "_blank", "noreferrer");
-            }}
-            className="inline-flex cursor-pointer items-center gap-1 font-bold uppercase tracking-wider text-[#0047FF] hover:underline"
+          <a href={project.liveUrl} target="_blank" rel="noreferrer"
+            className="relative z-10 inline-flex items-center gap-1 font-bold uppercase tracking-wider text-[#0047FF] hover:underline"
+            aria-label={`Open ${project.name} live application`}
           >
             Live build <ExternalLink size={13} />
-          </span>
+          </a>
         )}
       </div>
-    </Link>
+    </article>
   );
 }
 

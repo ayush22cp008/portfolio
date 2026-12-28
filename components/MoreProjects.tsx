@@ -18,7 +18,7 @@ export function MoreProjects() {
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {filters.map((f) => (
+        {filters.filter((f) => f === "All" || secondary.some((project) => project.category === f)).map((f) => (
           <button
             key={f}
             onClick={() => setActive(f)}
@@ -35,7 +35,7 @@ export function MoreProjects() {
 
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
         {visible.map((project, idx) => (
-          <ProjectCard key={project.slug} project={project} index={idx + 3} />
+          <ProjectCard key={project.slug} project={project} index={idx + projects.filter((p) => p.featured).length + 1} />
         ))}
       </div>
     </div>
