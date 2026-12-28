@@ -25,10 +25,14 @@ export default function ProjectPage() {
           <p>React and Vite power the interface. Project-aware system prompts guide streamed chat; structured JSON is parsed into actionable sections. Local mode uses Ollama and the hosted demo uses Groq.</p>
         </CaseStudySection>
         <CaseStudySection title="Engineering decisions">
-          <p>A Vercel serverless proxy handles the cloud model requests so the Groq API key stays on the server. The local mode supports an Ollama workflow; cloud requests are sent to the provider.</p>
+          <p>A Vercel serverless proxy handles cloud model requests using a server-side key and pins GPT-OSS 20B. This avoids shipping the API key to the browser. The local mode uses Ollama; cloud requests are sent to Groq.</p>
+        </CaseStudySection>
+        <CaseStudySection title="Debugging case: model availability">
+          <p>The project documentation records a 400 response caused by a retired Groq model identifier. The cloud configuration was updated to a supported model; the current proxy fixes the model identifier on the server.</p>
+          <p>Local and cloud inference remain separate modes. The trade-off is that a hosted demo depends on provider availability and quota, while local inference requires an installed model and local runtime.</p>
         </CaseStudySection>
         <CaseStudySection title="Scope and limitations">
-          <p>ZENI prepares prompts and helps organize developer decisions. It does not autonomously execute code or orchestrate multiple agents. Hosted model availability and rate limits depend on the provider.</p>
+          <p>ZENI prepares prompts and helps organize developer decisions. It does not autonomously execute code or orchestrate multiple agents. Hosted model availability and rate limits depend on the provider; keeping the key server-side is not the same as authenticating or rate-limiting public proxy requests.</p>
         </CaseStudySection>
       </main>
       <SiteFooter />

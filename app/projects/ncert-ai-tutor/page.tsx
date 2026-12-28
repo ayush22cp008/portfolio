@@ -25,10 +25,14 @@ export default function ProjectPage() {
           <p>PDF loading → overlapping text chunks → MiniLM embeddings → ChromaDB similarity search → subject-filtered context → Groq answer generation. The Streamlit interface supports English and Hindi responses and conversation memory.</p>
         </CaseStudySection>
         <CaseStudySection title="Engineering decisions">
-          <p>Subject-level filtering reduces cross-subject retrieval. Fallback handling helps when a question is outside the available textbook scope. These safeguards reduce unsupported answers but do not guarantee factual accuracy.</p>
+          <p>The pipeline retrieves up to 10 candidates, filters by the selected subject and sends at most four valid chunks to Groq (GPT-OSS 20B). If no valid chunks remain, it returns a fallback without a model call. Prompt grounding and sentinel detection provide additional safeguards, not a guarantee of accuracy.</p>
+        </CaseStudySection>
+        <CaseStudySection title="Debugging case: cross-platform retrieval">
+          <p>Textbook paths stored during Windows ingestion used backslashes, but the deployed Linux environment interpreted them differently. The original path-based ChromaDB filter could miss the intended subject. I switched to post-retrieval validation and normalized path separators before extracting the filename.</p>
+          <p>The trade-off is that filtering happens after similarity search, so some candidates are discarded and relevant chunks may be missed. The fix handles both Windows and Linux path formats without rebuilding the vector store.</p>
         </CaseStudySection>
         <CaseStudySection title="Scope and limitations">
-          <p>This is a personal RAG project, not a fine-tuned model or an autonomous agent system. Retrieval quality depends on the extracted text and relevant available context.</p>
+          <p>This is a personal RAG project, not a fine-tuned model or an autonomous agent system. Retrieval quality depends on the extracted text and context. The current retrieval does not enforce a relevance-score threshold, and conversation memory is session-local.</p>
         </CaseStudySection>
       </main>
       <SiteFooter />

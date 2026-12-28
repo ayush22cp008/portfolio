@@ -25,9 +25,9 @@ assert.equal(profile.resumeFilename, 'Ayush_Halpati_Applied_AI_Resume.pdf');
 const pdf = readFileSync(`public${profile.resumePath}`);
 assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
 assert.equal(createHash('sha256').update(pdf).digest('hex'), 'b7ae9e50cb5306b754ac721a4ef04c0d50805eef72879daa5b6cf43844add34e');
-for (const entry of JSON.parse(readFileSync('corpus/manifest.json', 'utf8')).filter(e => ['corpus/profile/data.ts','corpus/zeni/README.md','corpus/ncert-ai-tutor/README.md'].includes(e.local_path))) {
+for (const entry of JSON.parse(readFileSync('corpus/manifest.json', 'utf8'))) {
   const bytes = readFileSync(entry.local_path);
   assert.equal(bytes.length, entry.size_bytes);
   assert.equal(createHash('sha256').update(bytes).digest('hex'), entry.content_hash);
 }
-console.log('Portfolio refresh checks passed: catalog, featured routes, skills, resume and changed corpus manifest.');
+console.log('Portfolio refresh checks passed: catalog, featured routes, skills, resume and all corpus manifest entries.');
