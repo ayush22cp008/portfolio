@@ -18,24 +18,13 @@ export function About() {
           <div className="border border-[#111111] bg-white p-8 shadow-[8px_8px_0px_0px_#111111] sm:p-10">
             <div className="space-y-6 text-base leading-relaxed text-[#333333]">
               <p>
-                I am a 2026 Computer Engineering graduate focused on full-stack
-                software development. I enjoy turning requirements into working
-                applications, connecting user interfaces with APIs and databases,
-                and improving features through testing and debugging.
+                I am a 2026 Computer Engineering graduate with hands-on project experience building full-stack and AI-powered applications. I enjoy connecting user interfaces, APIs, databases and LLMs to solve practical problems.
               </p>
               <p>
-                Through independent projects and my AI/ML internship, I have
-                worked on role-based workflows, PostgreSQL operations, REST API
-                integrations, real-time notifications, and application interfaces.
-                These projects have helped me practise taking work from an initial
-                idea through implementation and delivery.
+                My projects include a RAG-based educational tutor, an LLM-powered thinking partner and AI-enabled business workflows using Python, LangChain, React, Next.js, Groq and Gemini APIs. My AI/ML internship also involved deploying a computer vision model in an Android application.
               </p>
               <p>
-                I am at the beginning of my professional career and am looking for
-                an entry-level opportunity where I can contribute, learn a team's
-                engineering practices, take ownership of development tasks, and
-                grow as a software developer. I also explore AI tools and
-                integrations when they provide practical value to an application.
+                I am seeking entry-level software roles focused on Applied AI, GenAI and full-stack engineering. I take responsibility for technical decisions, debugging and validation, using AI tools to support implementation. I am familiar with agentic AI concepts and LangGraph and am developing practical experience with them.
               </p>
             </div>
           </div>

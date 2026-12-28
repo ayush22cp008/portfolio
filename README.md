@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ayush Halpati — Applied AI & Full-Stack Developer
 
-## Getting Started
+Portfolio of a 2026 Computer Engineering graduate building practical AI-enabled and full-stack applications. Featured work includes NCERT AI Tutor, ZENI, TableFlow and DeliveryProof; MechVision documents an AI/ML internship project.
 
-First, run the development server:
+## Local development
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. The Next.js App Router site includes project case studies, Ask Ayush (RAG and trace viewer), and JD-fit. Server features require the appropriate server-side environment variables (Neon, Groq, rate-limit secret and JD-fit configuration); never commit credentials. See `Portfolio_Handoff.md` for the scope and operational safeguards.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx next typegen
+npx tsc --noEmit
+node scripts/test-portfolio-refresh.mjs
+node scripts/node3_parser_offline_test.cjs
+npm run build
+```
 
-## Learn More
+The portfolio refresh check runs with Node 22.18+ and needs no external services. The repo's Jest command requires test files; previous handoff results are historical, not a current verification.
 
-To learn more about Next.js, take a look at the following resources:
+## Profile and RAG
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`lib/data.ts` is the public site catalog; `corpus/profile/data.ts` supplies grounded project evidence to Ask Ayush and JD-fit. Keep the project and hands-on skill lists synchronized. Contact details and the downloadable resume are not ingestion inputs. Updated corpus files and manifest metadata require a separately approved ingestion to a verified isolated Preview database before any production ingestion.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Use a feature branch, verify a Preview deployment and open a pull request. Do not merge or modify production data without approval.

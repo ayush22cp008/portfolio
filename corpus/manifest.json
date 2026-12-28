@@ -139,8 +139,8 @@
     "original_source_path": "README.md",
     "source_type": "canonical-readme",
     "git_commit": "unknown",
-    "content_hash": "2969c9f0b39d64d137c1cf11e74f7c3f121d9adb7ea9463af37c1148f455ffe2",
-    "size_bytes": 13415
+    "content_hash": "bd53c79547bb4fd5f3685447a28db5be30a864d5f54316beef327eaed79b0c79",
+    "size_bytes": 13818
   },
   {
     "id": "ncert_readme",
@@ -150,8 +150,8 @@
     "original_source_path": "README.md",
     "source_type": "canonical-readme",
     "git_commit": "unknown",
-    "content_hash": "7b2c9e481b82279105ce289d4816a25825762f5a0543bc7e4cad1e3d2be59352",
-    "size_bytes": 10344
+    "content_hash": "0c06b2e336838dceb15c3e33efc4d68656b788265ea7b44b6633926b6072e132",
+    "size_bytes": 10495
   },
   {
     "id": "profile_data",
@@ -161,8 +161,8 @@
     "original_source_path": "lib/data.ts",
     "source_type": "canonical-typescript",
     "git_commit": "unknown",
-    "content_hash": "c4a6f82e2563eba5f602e4bac4361d02d05e40c2f58646ef5b47a294b0adb55d",
-    "size_bytes": 4062
+    "content_hash": "3fba503b2262fbe5a305a75860e89c2d80cae8179baba6e608d4327ce5e616ef",
+    "size_bytes": 5417
   },
   {
     "id": "ayush_engineering_ai_agent_architecture",

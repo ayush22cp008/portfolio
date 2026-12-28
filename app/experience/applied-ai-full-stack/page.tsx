@@ -90,7 +90,7 @@ export default function AppliedAIPage() {
                 </h2>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-base text-[#444444]">
                   <li>
-                    Generating a recommendation is not enough; its relevance to the user's current goal matters.
+                    Generating a recommendation is not enough; its relevance to the user&apos;s current goal matters.
                   </li>
                   <li>
                     Recommendation workflows need attention to repeated results, empty outputs, feedback persistence, and data consistency.

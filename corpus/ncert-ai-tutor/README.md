@@ -1,5 +1,7 @@
 # 🎓 NCERT AI Tutor
 
+**Portfolio curation note (December 2026):** Subject filtering, fallback responses and retrieval grounding are safeguards, not a guarantee against hallucinations or incorrect answers.
+
 > An AI-powered RAG chatbot for Class 10 NCERT — Mathematics & Science.  
 > Built with Groq (Llama 3.1), ChromaDB, LangChain, and Streamlit.
 
@@ -21,13 +23,13 @@
 
 ## Problem Statement
 
-Class 10 students turning to general-purpose LLMs or Google for doubts get answers that are either hallucinated, off-syllabus, or don't match the specific NCERT textbook language their exams are based on — creating confusion instead of clarity. NCERT-AI-Tutor solves this by grounding every answer strictly in the actual NCERT Class 10 Maths/Science PDFs via RAG, with a 3-layer fallback system that refuses to answer anything outside the syllabus rather than guessing.
+Class 10 students turning to general-purpose LLMs or Google for doubts get answers that are either hallucinated, off-syllabus, or don't match the specific NCERT textbook language their exams are based on — creating confusion instead of clarity. NCERT-AI-Tutor solves this by grounding answers in the actual NCERT Class 10 Maths/Science PDFs via RAG, with a 3-layer fallback system designed to decline out-of-syllabus questions rather than guess.
 
 ## 🧠 What This Project Does
 
 Students type questions in **English or Hindi** → the app retrieves relevant chunks from actual NCERT Class 10 PDFs → Llama 3.1 generates a grounded answer.
 
-No hallucinated answers from the LLM's training data. No random internet content. Just your NCERT textbook — explained like a friend or formatted for board exams.
+Fewer unsupported answers from the LLM's training data. No random internet content. Just your NCERT textbook — explained like a friend or formatted for board exams.
 
 ---
 
@@ -35,7 +37,7 @@ No hallucinated answers from the LLM's training data. No random internet content
 
 | Feature | Details |
 |---|---|
-| 📚 RAG Pipeline | Retrieves answers strictly from NCERT Class 10 PDFs |
+| 📚 RAG Pipeline | Retrieves context from NCERT Class 10 PDFs |
 | 🔍 Subject Filter | Post-retrieval chunk validation — Maths (`jemh*`) or Science (`jesc*`) |
 | 🌐 Bilingual | English and Hindi answer modes |
 | 🧠 Answer Modes | Easy Explanation (friend-style) or Exam Preparation (structured points) |
@@ -192,7 +194,7 @@ Honest limitations — tested and acknowledged:
 The ChromaDB `where` filter was unreliable because it stored **full absolute Windows paths** (e.g. `C:\Users\...\jemh101.pdf`) at ingest time, but the filter compared against relative paths. The current fix uses `os.path.basename()` after retrieval — which works in practice, but retrieves all 10 candidates first before filtering. A proper fix would be to store a `subject` metadata field (e.g. `"Mathematics"`) at ingest time and filter on that.
 
 ### 2. LLM can still answer from training data on very generic questions
-The `STRICT RULE` prompt reduces this significantly, but questions like *"What is AI?"* or *"Who is the Prime Minister?"* may still get answered from Llama's training data instead of triggering the fallback. Adding a **query classification step** (is this question answerable from Class 10 NCERT?) before calling the RAG chain would fix this completely.
+The `STRICT RULE` prompt reduces this significantly, but questions like *"What is AI?"* or *"Who is the Prime Minister?"* may still get answered from Llama's training data instead of triggering the fallback. Adding a **query classification step** (is this question answerable from Class 10 NCERT?) before calling the RAG chain would reduce this risk.
 
 ### 3. Memory is session-only (not persistent across restarts)
 `ConversationBufferWindowMemory` lives in `st.session_state` — it resets when the browser tab is closed or Streamlit restarts. Persistent cross-session memory would require saving to a file or database.

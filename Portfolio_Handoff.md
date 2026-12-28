@@ -235,3 +235,25 @@ The user tested `https://portfolio-nu-five-5a7rlm4q24.vercel.app/fit` after Node
 ---
 
 *Central handoff updated with reported Node 4 release state and evidence-based record of the two deployed JD-Fit errors, alongside Option 4 Bold Swiss Editorial redesign implementation on feat/bold-swiss-editorial.*
+
+## 11. Applied AI portfolio refresh — 28 December 2026
+
+**Status:** Feature-branch refresh based on the approved Applied AI resume. Review and isolated Preview acceptance pending; no merge, production deployment, or database ingestion authorized by this task.
+
+- Preserve the Swiss Editorial layout, Ask Ayush streaming and trace viewer, JD-fit, admin and existing case studies. Reposition the hero, project order, skills, About, contact and metadata around practical Applied AI, GenAI integration and full-stack development.
+- Featured: NCERT AI Tutor, ZENI, TableFlow, DeliveryProof; MechVision remains an internship/project archive entry. NCERT and ZENI now have case-study routes with source/live links. The exact approved PDF replaces `public/resume.pdf` and both download controls use the same filename.
+- Update website and corpus catalogs together. Agentic AI, LangGraph, multi-agent and human-in-the-loop concepts remain foundational rather than project evidence. Curated NCERT and ZENI documentation now distinguishes retrieval safeguards from guarantees and the hosted Groq proxy from the previous direct-client design. The source manifest hashes/sizes are updated. The resume itself remains excluded from ingestion.
+- **RAG ingestion pending:** update only `profile_data`, `zeni_readme` and `ncert_readme` on a verified isolated Preview database, using the existing `scripts/ingest-rag.ts` target argument, following the established procedure. No database was accessed or changed during this refresh.
+
+### JD-fit read-only diagnosis (not a fix)
+
+The documented deployed Analyze `json_validate_failed` and Save Choices failures remain unresolved. In `lib/jdfit/analyze.ts`, Groq requests JSON object mode but the prompt also instructs an empty array for invalid input, and output is capped at 1024 tokens. Valid parsed JSON is not structurally checked before `parsed.requirements.flatMap`, while parse failure falls back to an empty requirements array. These are plausible failure mechanisms, not confirmed causes of the deployed error. Both endpoints call this analyzer; `POST /api/jdfit` analyzes before any consent-based persistence, rejects empty requirements for anonymous consent, and database persistence can fail independently. Runtime logs, actual sanitized response and isolated Preview schema verification are necessary to distinguish them. No JD-fit implementation or consent logic was modified. Follow the existing Node 4 diagnosis workflow; no production requests or writes for debugging.
+
+### Local verification
+
+- Fresh dependency install from the pinned lockfile; refreshed portfolio consistency and offline Node 3 parser checks passed.
+- `next typegen` and `tsc --noEmit` passed. Lint completed with no errors and one pre-existing unused variable warning in the JD-fit admin page; a pre-existing JSX escaping error in the relevant AI experience page was corrected.
+- `npm run build` initially stopped at the expected missing `DATABASE_URL` configuration. It passed with the repository's DB mock flags, a mock analysis value and a non-secret placeholder Groq key. All 18 static-generation items completed, including the new project routes. This is an offline build, not evidence of real provider/database integration.
+- `npm test -- --runInBand` found no Jest tests in the pinned repository; do not treat the historical test count as current verification.
+- External live applications, actual Ask Ayush retrieval quality and deployed JD-fit workflows still require isolated Preview acceptance.
+- Local mock-server GET smoke test returned HTTP 200 for the homepage, all four featured case studies, `/fit`, `/jdfit/admin/login`, all three experience pages and `/resume.pdf`. The served PDF matched the uploaded SHA-256, and the homepage featured links appeared in the intended order. No live API POST requests were performed.

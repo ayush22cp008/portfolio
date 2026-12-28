@@ -15,9 +15,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Halpati — Full-Stack & GenAI Developer",
+  metadataBase: new URL("https://portfolio-nu-five-5a7rlm4q24.vercel.app"),
+  title: "Ayush Halpati | Applied AI & Full-Stack Developer",
   description:
-    "Ayush Halpati builds full-stack products with generative AI built in — TableFlow, DeliveryProof, and more.",
+    "2026 Computer Engineering graduate building AI-powered applications, RAG assistants, LLM integrations and full-stack software. Explore NCERT AI Tutor, ZENI, TableFlow and DeliveryProof.",
+  keywords: ["Ayush Halpati", "Applied AI Developer", "GenAI Applications", "RAG", "LLM Integration", "Full-Stack Developer", "Python", "Next.js"],
+  authors: [{ name: "Ayush Halpati" }],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
